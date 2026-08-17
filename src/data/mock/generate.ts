@@ -157,7 +157,7 @@ function valueFor(
     case 'contactEmail':
       return person.email;
     case 'phone':
-      return `(218) 555-01${String(randInt(rng, 0, 99)).padStart(2, '0')}`;
+      return `(765) 555-01${String(randInt(rng, 0, 99)).padStart(2, '0')}`;
     case 'studentId':
       return person.studentId;
     case 'dob': {
@@ -203,7 +203,7 @@ function valueFor(
     case 'roomNumber':
       return `${randInt(rng, 1, 4)}${String(randInt(rng, 1, 40)).padStart(2, '0')}`;
     case 'currentRoom':
-      return `${pick(rng, ['Birch', 'Cedar', 'Linden'])} ${randInt(rng, 100, 440)}`;
+      return `${pick(rng, ['Studebaker West', 'DeHority', 'Kinghorn', 'Park', 'Noyer'])} ${randInt(rng, 100, 440)}`;
     case 'plateNumber':
       return `${pick(rng, ['MOC', 'TST', 'SMP'])}-${randInt(rng, 100, 999)}`;
     case 'plateState':
@@ -224,11 +224,21 @@ function valueFor(
     case 'major':
       return pick(rng, ['Nursing', 'Biology', 'Accounting', 'Education', 'Computer Science', 'Psychology']);
     case 'space':
-      return pick(rng, ['Beaux Arts Ballroom', 'Hobson Union Room 210', 'Memorial Hall Lawn', 'Library Commons']);
-    case 'priorInstitution':
       return pick(rng, [
-        'Sample Community College', 'Northern Example State', 'Placeholder Technical Institute',
+        'L.A. Pittenger Student Center, Cardinal Hall',
+        'Student Center Room 301',
+        'Bracken Library Forum',
+        'Emens Auditorium Lobby',
+        'University Green',
+      ]);
+    case 'priorInstitution':
+      // Transfers into Ball State come heavily from Indiana's community college system.
+      return pick(rng, [
+        'Sample Community College of Indiana',
+        'Example State University',
+        'Placeholder Technical Institute',
         'Testfield University',
+        'Central Indiana Sample College',
       ]);
     case 'reason':
     case 'grounds':
@@ -271,7 +281,7 @@ function valueFor(
     case 'email':
       return person.email;
     case 'phone':
-      return `(218) 555-01${String(randInt(rng, 0, 99)).padStart(2, '0')}`;
+      return `(765) 555-01${String(randInt(rng, 0, 99)).padStart(2, '0')}`;
     case 'file':
       return null; // real metadata lives on the Attachment record
     default:

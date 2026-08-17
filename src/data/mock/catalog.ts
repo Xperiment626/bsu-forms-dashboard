@@ -114,15 +114,19 @@ const f = {
     key: 'program',
     label: 'Program of interest',
     type: 'select',
+    // Weighted towards what Ball State is actually known for: Teachers College,
+    // the College of Architecture and Planning, and the media/telecom programmes.
     options: [
+      'Elementary Education',
+      'Architecture',
+      'Telecommunications',
       'Nursing',
       'Business Administration',
       'Computer Science',
-      'Elementary Education',
-      'Criminal Justice',
-      'Biology',
+      'Journalism',
+      'Speech-Language Pathology',
       'Psychology',
-      'Environmental Studies',
+      'Biology',
     ],
   }),
   message: (label = 'Message'): FieldSpec => ({ key: 'message', label, type: 'textarea' }),
@@ -436,7 +440,14 @@ export const FORMS: FormSpec[] = [
         key: 'hallPreference',
         label: 'Residence hall preference',
         type: 'select',
-        options: ['Birch Hall', 'Cedar Hall', 'Linden Hall', 'Maple Suites', 'No preference'],
+        options: [
+          'Studebaker West',
+          'DeHority Complex',
+          'Kinghorn Hall',
+          'Park Hall',
+          'Noyer Complex',
+          'No preference',
+        ],
       },
       {
         key: 'roomType',
@@ -451,7 +462,12 @@ export const FORMS: FormSpec[] = [
         type: 'select',
         options: ['Standard', 'Extended quiet', 'Social floor'],
       },
-      { key: 'mealPlan', label: 'Meal plan', type: 'select', options: ['Gold', 'Silver', 'Bronze', 'Commuter'] },
+      {
+        key: 'mealPlan',
+        label: 'Meal plan',
+        type: 'select',
+        options: ['Cardinal Unlimited', 'Cardinal 14', 'Cardinal 10', 'Commuter'],
+      },
       { key: 'accommodations', label: 'Accessibility accommodations', type: 'textarea' },
       { key: 'emergencyContact', label: 'Emergency contact', type: 'text' },
       { key: 'depositReceipt', label: 'Deposit receipt', type: 'file' },
@@ -468,7 +484,12 @@ export const FORMS: FormSpec[] = [
       f.firstName(),
       f.lastName(),
       f.studentId(),
-      { key: 'building', label: 'Building', type: 'select', options: ['Birch Hall', 'Cedar Hall', 'Linden Hall', 'Maple Suites'] },
+      {
+        key: 'building',
+        label: 'Building',
+        type: 'select',
+        options: ['Studebaker West', 'DeHority Complex', 'Kinghorn Hall', 'Park Hall', 'Noyer Complex'],
+      },
       { key: 'roomNumber', label: 'Room number', type: 'text' },
       {
         key: 'issueType',
@@ -492,8 +513,18 @@ export const FORMS: FormSpec[] = [
       f.lastName(),
       f.studentId(),
       f.email(),
-      { key: 'currentPlan', label: 'Current plan', type: 'select', options: ['Gold', 'Silver', 'Bronze', 'Commuter'] },
-      { key: 'requestedPlan', label: 'Requested plan', type: 'select', options: ['Gold', 'Silver', 'Bronze', 'Commuter'] },
+      {
+        key: 'currentPlan',
+        label: 'Current plan',
+        type: 'select',
+        options: ['Cardinal Unlimited', 'Cardinal 14', 'Cardinal 10', 'Commuter'],
+      },
+      {
+        key: 'requestedPlan',
+        label: 'Requested plan',
+        type: 'select',
+        options: ['Cardinal Unlimited', 'Cardinal 14', 'Cardinal 10', 'Commuter'],
+      },
       { key: 'dietaryNotes', label: 'Dietary requirements', type: 'textarea' },
     ],
   },
@@ -598,7 +629,18 @@ export const FORMS: FormSpec[] = [
         key: 'sport',
         label: 'Sport',
         type: 'select',
-        options: ['Football', 'Basketball', 'Hockey', 'Soccer', 'Track & Field', 'Swimming', 'Volleyball'],
+        // Ball State sponsors no varsity hockey — these are the MAC sports it fields.
+        options: [
+          'Football',
+          'Basketball',
+          'Volleyball',
+          'Baseball',
+          'Softball',
+          'Soccer',
+          'Track & Field',
+          'Field Hockey',
+          'Gymnastics',
+        ],
       },
       { key: 'position', label: 'Position', type: 'text' },
       { key: 'heightInches', label: 'Height (inches)', type: 'number' },
@@ -626,7 +668,7 @@ export const FORMS: FormSpec[] = [
         key: 'sport',
         label: 'Sport',
         type: 'select',
-        options: ['Football', 'Basketball', 'Hockey'],
+        options: ['Football', 'Basketball', 'Volleyball', 'Baseball'],
       },
       { key: 'seats', label: 'Number of seats', type: 'number' },
       {
@@ -668,19 +710,27 @@ export const STREETS = [
   'Fixture Drive', 'Testfield Way', 'Demo Circle',
 ];
 
+/**
+ * Ball State is in Muncie, Indiana, and draws most of its in-state enrolment from
+ * central and eastern Indiana — so mailing addresses cluster there.
+ */
 export const CITIES = [
-  { city: 'Bemidji', state: 'MN', zip: '56601' },
-  { city: 'Brainerd', state: 'MN', zip: '56401' },
-  { city: 'Duluth', state: 'MN', zip: '55802' },
-  { city: 'Moorhead', state: 'MN', zip: '56560' },
-  { city: 'Grand Forks', state: 'ND', zip: '58201' },
-  { city: 'Fargo', state: 'ND', zip: '58102' },
+  { city: 'Muncie', state: 'IN', zip: '47304' },
+  { city: 'Anderson', state: 'IN', zip: '46016' },
+  { city: 'Indianapolis', state: 'IN', zip: '46204' },
+  { city: 'Fishers', state: 'IN', zip: '46037' },
+  { city: 'Carmel', state: 'IN', zip: '46032' },
+  { city: 'Fort Wayne', state: 'IN', zip: '46802' },
+  { city: 'Kokomo', state: 'IN', zip: '46901' },
+  { city: 'Richmond', state: 'IN', zip: '47374' },
 ];
 
+/** Fictional, but Indiana-shaped — Ball State's feeder schools are mostly in-state. */
 export const HIGH_SCHOOLS = [
-  'Northview Example High School',
-  'Sample Valley High',
+  'Delaware County Example High School',
+  'Sample Township High',
   'Placeholder Central High',
   'Mockford Regional High School',
   'Testbrook Senior High',
+  'Hoosier Valley Example High',
 ];

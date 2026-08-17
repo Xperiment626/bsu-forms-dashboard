@@ -119,7 +119,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   Forms Dashboard
                 </Heading>
                 <Text fontSize="xs" color="chakra-subtle-text" lineHeight="short">
-                  Bemidji State University
+                  Ball State University
                 </Text>
               </VStack>
             </HStack>
