@@ -1,0 +1,15 @@
+# Normalise line endings in the repository to LF, and check out native.
+# Without this, committing from Windows and cloning on macOS/Linux produces
+# whole-file diffs the first time anyone touches a file.
+* text=auto eol=lf
+
+# Generated / lockfiles — keep diffs collapsed in reviews.
+package-lock.json linguist-generated=true -diff
+
+# Binary-ish assets, should any be added later.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary

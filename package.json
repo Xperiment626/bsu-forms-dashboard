@@ -1,0 +1,42 @@
+{
+  "name": "bsu-forms-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "POC Sitecore Marketplace app: BSU forms submissions dashboard (mock data)",
+  "scripts": {
+    "dev": "node scripts/make-mock-files.mjs && next dev",
+    "build": "node scripts/make-mock-files.mjs && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "mock:files": "node scripts/make-mock-files.mjs",
+    "deps:check": "node scripts/check-peer-deps.mjs",
+    "verify:export": "node scripts/verify-export.mjs"
+  },
+  "dependencies": {
+    "@chakra-ui/react": "2.10.10",
+    "@chakra-ui/styled-system": "2.12.4",
+    "@chakra-ui/theme-tools": "2.2.6",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mdi/js": "7.4.47",
+    "@mdi/react": "1.6.1",
+    "@sitecore-marketplace-sdk/client": "0.3.6",
+    "@sitecore/blok-theme": "1.1.18",
+    "framer-motion": "11.18.2",
+    "next": "16.3.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "3.10.1",
+    "server-only": "^0.0.1",
+    "write-excel-file": "^4.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.9",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.3.0",
+    "typescript": "5.9.3"
+  }
+}
